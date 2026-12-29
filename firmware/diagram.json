@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "author": "Zarema Sagyntay",
+  "editor": "wokwi",
+  "parts": [
+    {"type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {}},
+    {"type": "wokwi-dht22", "id": "dht1", "top": -9.3, "left": 196.2, "attrs": {"temperature": "22", "humidity": "42"}},
+    {"type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -40, "left": -150, "attrs": {}},
+    {"type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 150, "left": -260, "attrs": {"lux": "300"}}
+  ],
+  "connections": [
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
+    ["dht1:VCC", "esp:3V3", "red", ["v28.8", "h-76.8", "v-182.4", "h-134.4", "v76.8"]],
+    ["dht1:SDA", "esp:15", "blue", ["v0"]],
+    ["dht1:GND", "esp:GND.3", "black", ["v0"]],
+    ["pir1:VCC", "esp:5V", "red", ["v0"]],
+    ["pir1:OUT", "esp:27", "green", ["v0"]],
+    ["pir1:GND", "esp:GND.1", "black", ["v0"]],
+    ["ldr1:VCC", "esp:3V3", "red", ["h0"]],
+    ["ldr1:GND", "esp:GND.1", "black", ["h0"]],
+    ["ldr1:AO", "esp:34", "orange", ["h0"]]
+  ]
+}
