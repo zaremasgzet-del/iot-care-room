@@ -24,7 +24,6 @@ for i, (device,) in enumerate(db.execute("SELECT DISTINCT device FROM readings O
               + f'</div>{fig}<h2>Alert log</h2><div class="scroll">'
               + charts.alert_table(al).to_html(index=False, border=0) + "</div></section>")
 page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Care room monitor</title>
-<meta name="claude:search" content="IoT sensor dashboard for two simulated care rooms. Switch between rooms to see temperature, humidity, light and motion charts, key figures and an alert log. Also: room monitoring, MQTT dashboard.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@VERSION/plotly.min.js"></script><style>
 :root{{color-scheme:light}}body{{margin:0;background:#f7f6f2;color:#1f1f1d;font:16px/1.5 Inter,"Segoe UI",Arial,sans-serif}}
